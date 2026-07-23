@@ -1,0 +1,43 @@
+{
+  "bloque1": {
+    "image_1": "aa a a",
+    "image_2": "a a a",
+    "image_3": "a a a"
+  },
+  "bloque2": {
+    "rain_vs_static": "a",
+    "wood_vs_metal": "b",
+    "threshold_vs_core": "a",
+    "orange_vs_blue": "b",
+    "grave_vs_click": "a",
+    "before_vs_after": "b"
+  },
+  "bloque3": {
+    "pregunta_A": "a",
+    "pregunta_B": "a",
+    "pregunta_C": "a"
+  },
+  "resultado": {
+    "voz_1": {
+      "waveform": "sine",
+      "hz_min": 20.7,
+      "hz_max": 399.18,
+      "silencio": "largo",
+      "fragmentacion": 0
+    },
+    "voz_2": {
+      "waveform": "sine",
+      "hz_min": 300.99,
+      "hz_max": 418.26,
+      "silencio": "largo",
+      "fragmentacion": 0
+    },
+    "voz_3": {
+      "waveform": "sine",
+      "hz_min": 666.48,
+      "hz_max": 2411.9,
+      "silencio": "largo",
+      "fragmentacion": 0
+    }
+  }
+}
