@@ -34,7 +34,7 @@ perfil = {
     "bloque2": {},
     "bloque3": {},
 }
-# AUDIO===============================================================================================
+
 stop_loop = threading.Event()
 
 def play_audio(path, block=False):
@@ -59,7 +59,6 @@ def play_loop(path, volumen=1.0):
     except Exception as e:
         print(f"[Loop error] {path}: {e}")
 
-# CLASE PRINCIPAL====================================================================================
 class XnervApp:
     def __init__(self):
         self.root = tk.Tk()
@@ -79,7 +78,7 @@ class XnervApp:
         self.widgets = []
         self.imgs_tk = []
 
-        # Cargar logo============================================================================
+
         try:
             logo_raw = Image.open(LOGO)
             lw = int(self.sw * 0.5)
@@ -95,7 +94,7 @@ class XnervApp:
 
         self.root.after(200, self.startup_fadein)
 
-    # STARTUP===================================================================================
+
     def _set_logo_alpha(self, alpha):
         if not self.logo:
             return
@@ -135,11 +134,11 @@ class XnervApp:
 
         step(0)
 
-    # BIENVENIDA===================================================================================
+
     def bienvenida(self):
         self.limpiar()
 
-        # Arrancar XBASS en loop — suena durante todo el onboarding
+
         stop_loop.clear()
         threading.Thread(target=play_loop, args=(XBASS,),
                          kwargs={"volumen": 0.5}, daemon=True).start()
@@ -151,7 +150,7 @@ class XnervApp:
         self.boton("BEGIN CALIBRATION", self.sh * 0.62, self.bloque1_intro)
         self.label("ESC to exit", self.sh * 0.92, size=10, color="#444444")
 
-    # UTILIDADES
+
     def limpiar(self):
         for w in self.widgets:
             try:
@@ -193,7 +192,7 @@ class XnervApp:
             print(f"[Img error] {path}: {e}")
 
     def campo_texto(self, y_ventana, y_canvas, ancho=58, alto=4):
-        """Devuelve un Text widget posicionado en el canvas."""
+
         frame = tk.Frame(self.root, bg="black")
         box = tk.Text(frame, font=("Helvetica", 13),
                       fg="white", bg="#111111",
@@ -206,7 +205,7 @@ class XnervApp:
         self.widgets.append(frame)
         return box
 
-    # BLOQUE 1 — IMÁGENES + TEXTO==============================================================
+
     def bloque1_intro(self):
         self.limpiar()
         self.label("Phase 1 — Images", self.sh * 0.15, size=28, bold=True)
@@ -238,7 +237,7 @@ class XnervApp:
 
         self.boton("NEXT →", self.sh * 0.90, siguiente)
 
-    # BLOQUE 2 — ELECCIONES BINARIAS (solo audio e imagen)==============================================
+
     def bloque2_intro(self):
         self.limpiar()
         self.label("Phase 2 — Choices", self.sh * 0.15, size=28, bold=True)
@@ -297,7 +296,7 @@ class XnervApp:
             self.label(par["b"], self.sh * 0.55, size=34, bold=True)
             btns(par["a"], par["b"])
 
-    # BLOQUE 3 — PREGUNTAS (solo texto, sin grabación)=====================================================
+
     def bloque3_intro(self):
         self.limpiar()
         self.label("Phase 3 — Questions", self.sh * 0.15, size=28, bold=True)
@@ -328,7 +327,7 @@ class XnervApp:
         p = preguntas[idx]
         self.limpiar()
 
-        # Ícono HAL
+
         try:
             hal_raw = Image.open(B3_HAL).resize((55, 55), Image.LANCZOS)
             hal_tk = ImageTk.PhotoImage(hal_raw)
@@ -341,7 +340,7 @@ class XnervApp:
         self.label(f"Question {idx + 1} of 3", self.sh * 0.20,
                    size=13, color="#666666")
 
-        # Tipeo del texto de la pregunta
+
         texto_item = self.canvas.create_text(
             self.sw // 2, int(self.sh * 0.38),
             text="", font=("SpaceX", 15),
@@ -372,7 +371,7 @@ class XnervApp:
 
         tipear()
 
-    # BLOQUE 4 — LAUNCH================================================================================
+
     def bloque4(self):
         stop_loop.set()
         sd.stop()
@@ -384,7 +383,7 @@ class XnervApp:
     def procesar_perfil(self):
         resultado = {}
 
-        # BLOQUE 1 — Waveforms por conteo de palabras
+
         thresholds = [
             {"key": "image_1", "voz": "voz_1",
              "rangos": [(0, 1, "noise"), (2, 10, "sine"), (11, 25, "square"), (26, 999, "saw")]},
@@ -403,7 +402,7 @@ class XnervApp:
                     break
             resultado[t["voz"]] = {"waveform": waveform}
 
-        # BLOQUE 2 — Hz ranges
+
         import random
         hz_map = {
             "rain_vs_static": {"a": (20, 65), "b": (65, 110), "voz": "voz_1", "param": "hz_min"},
@@ -419,7 +418,7 @@ class XnervApp:
             valor = round(random.uniform(rango[0], rango[1]), 2)
             resultado[data["voz"]][data["param"]] = valor
 
-        # BLOQUE 3 — Intervalos de silencio
+
         for key, voz in [("pregunta_A", "voz_1"), ("pregunta_B", "voz_2"), ("pregunta_C", "voz_3")]:
             texto = perfil["bloque3"].get(key, "")
             palabras = len(texto.split())

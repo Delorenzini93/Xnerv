@@ -1,9 +1,9 @@
 from PIL import Image, ImageTk
 import math
 
-SPHERE_1 = "sphere_layer_1.png"  # capa interior
-SPHERE_2 = "sphere_layer_2.png"  # capa media
-SPHERE_3 = "sphere_layer_3.png"  # capa exterior
+SPHERE_1 = "sphere_layer_1.png"
+SPHERE_2 = "sphere_layer_2.png"
+SPHERE_3 = "sphere_layer_3.png"
 
 class SphereEngine:
     def __init__(self, canvas, root, sw, sh):
@@ -13,17 +13,17 @@ class SphereEngine:
         self.sh = sh
         self.cx = sw // 2
         self.cy = sh // 2
-        self.angulo1 = 0.0  # interior — más rápida
-        self.angulo2 = 0.0  # media
-        self.angulo3 = 0.0  # exterior — más lenta
+        self.angulo1 = 0.0
+        self.angulo2 = 0.0
+        self.angulo3 = 0.0
 
-        # Cargar las tres capas
+
         size = int(sh * 0.55)
         self.img1_raw = Image.open(SPHERE_1).resize((size, size), Image.LANCZOS).convert("RGBA")
         self.img2_raw = Image.open(SPHERE_2).resize((size, size), Image.LANCZOS).convert("RGBA")
         self.img3_raw = Image.open(SPHERE_3).resize((size, size), Image.LANCZOS).convert("RGBA")
 
-        # Items en canvas — orden importa: 3 abajo, 1 arriba
+
         self.item3 = self.canvas.create_image(self.cx, self.cy, anchor="center")
         self.item2 = self.canvas.create_image(self.cx, self.cy, anchor="center")
         self.item1 = self.canvas.create_image(self.cx, self.cy, anchor="center")
@@ -33,7 +33,7 @@ class SphereEngine:
         self._tk3 = None
 
     def animar(self):
-        # Rotar cada capa a distinta velocidad
+
         img1 = self.img1_raw.rotate(self.angulo1, resample=Image.BICUBIC, expand=False)
         img2 = self.img2_raw.rotate(self.angulo2, resample=Image.BICUBIC, expand=False)
         img3 = self.img3_raw.rotate(self.angulo3, resample=Image.BICUBIC, expand=False)
@@ -46,8 +46,8 @@ class SphereEngine:
         self.canvas.itemconfig(self.item2, image=self._tk2)
         self.canvas.itemconfig(self.item3, image=self._tk3)
 
-        self.angulo1 = (self.angulo1 + 1.2) % 360  # interior más rápida
-        self.angulo2 = (self.angulo2 + 0.60) % 360  # media
-        self.angulo3 = (self.angulo3 + 0.30) % 360  # exterior más lenta
+        self.angulo1 = (self.angulo1 + 1.2) % 360
+        self.angulo2 = (self.angulo2 + 0.60) % 360
+        self.angulo3 = (self.angulo3 + 0.30) % 360
 
         self.root.after(50, self.animar)

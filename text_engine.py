@@ -10,7 +10,7 @@ class TextEngine:
         self.alpha = 0
         self.direccion = 1
 
-        # Memories del usuario desde el JSON
+
         self.memories_usuario = memories_usuario or []
 
         self.sombra_item = self.canvas.create_text(
@@ -23,7 +23,7 @@ class TextEngine:
             width=int(sw * 0.6)
         )
 
-        # Texto principal (blanco)
+
         self.texto_item = self.canvas.create_text(
             sw // 2, int(sh * 0.20),
             text="",
@@ -55,11 +55,11 @@ class TextEngine:
 
     def get_color(self, alpha):
         if alpha < 85:
-            return "#555555"  # casi invisible
+            return "#555555"
         elif alpha < 170:
-            return "#aaaaaa"  # medio
+            return "#aaaaaa"
         else:
-            return "#ffffff"  # blanco puro
+            return "#ffffff"
 
     def ciclo(self):
         if self.direccion == 1:

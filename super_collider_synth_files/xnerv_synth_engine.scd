@@ -1,7 +1,6 @@
 s.boot;
 
 (
-// VOZ 1 — Grave, reverb corto, LPF 800Hz
 SynthDef(\xnerv_voz1, {
     arg freq = 100, amp = 0.4, wave = 0, duracion = 3;
     var sig, env;
@@ -18,7 +17,6 @@ SynthDef(\xnerv_voz1, {
     Out.ar(0, sig ! 2);
 }).add;
 
-// VOZ 2 — Media, reverb medio, delay sutil
 SynthDef(\xnerv_voz2, {
     arg freq = 500, amp = 0.2, wave = 0, duracion = 3;
     var sig, env;
@@ -35,7 +33,6 @@ SynthDef(\xnerv_voz2, {
     Out.ar(0, sig ! 2);
 }).add;
 
-// VOZ 3 — Aguda, reverb largo, HPF 1000Hz, LPF 3000Hz
 SynthDef(\xnerv_voz3, {
     arg freq = 3000, amp = 0.08, wave = 0, duracion = 3;
     var sig, env;
@@ -53,7 +50,6 @@ SynthDef(\xnerv_voz3, {
     Out.ar(0, sig ! 2);
 }).add;
 
-// COMPRESOR GENERAL
 SynthDef(\xnerv_compresor, {
     var sig;
     sig = In.ar(0, 2);
